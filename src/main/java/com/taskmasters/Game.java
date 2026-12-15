@@ -251,7 +251,7 @@ public final class Game {
     static void toSky(ServerPlayerEntity p, ServerWorld w, double cx, double cz) {
         double x = cx + (RNG.nextDouble() - 0.5) * 600;
         double z = cz + (RNG.nextDouble() - 0.5) * 600;
-        tp(p, w, x, w.getTopY(), z, 0f, 90f);
+        tp(p, w, x, w.getTopYInclusive(), z, 0f, 90f);
     }
 
     static void tp(ServerPlayerEntity p, ServerWorld w, double x, double y, double z, float yaw, float pitch) {
