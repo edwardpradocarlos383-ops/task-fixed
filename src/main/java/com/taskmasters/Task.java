@@ -99,9 +99,15 @@ public abstract class Task {
             this.item = item; this.amount = amount;
         }
 
-        @Override
+                @Override
         public void poll(ServerPlayerEntity p) {
-            if (!done && p.getInventory().count(item) >= amount) done = true;
+            if (done) return;
+            int total = 0;
+            for (int i = 0; i < p.getInventory().size(); i++) {
+                var stack = p.getInventory().getStack(i);
+                if (stack.isOf(item)) total += stack.getCount();
+            }
+            if (total >= amount) done = true;
         }
     }
 
